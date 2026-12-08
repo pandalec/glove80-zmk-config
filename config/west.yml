@@ -1,0 +1,47 @@
+manifest:
+  remotes:
+    - name: moergo-sc
+      url-base: https://github.com/moergo-sc
+    - name: ovandongen
+      url-base: https://github.com/ovandongen
+  projects:
+    - name: zmk
+      remote: moergo-sc
+      revision: ce69e85f585c724142aae37ddf8a7e019ff19e93
+      import: app/west.yml
+
+    # Raw HID transport + layer/key-event reporting for the host overlay app.
+    # zmk-raw-hid comes from ovandongen's fork (static HID report buffer fix
+    # that zzeneg upstream lacks); both pins match the only Glove80 setups
+    # confirmed working (ovandongen/glove80-zmk-config-west, kdelacruz94).
+    - name: zmk-raw-hid
+      remote: ovandongen
+      revision: 35d3b77f2022f774d856450e2951b094a831fb38
+    - name: zmk-hid-viz
+      remote: ovandongen
+      revision: 6a28994f93aac00d32200ed975ec441736e7d98f
+    - name: zephyr
+      revision: dacab4875df72109b96cc8977547a0dc04875bcd
+      url: https://github.com/zmkfirmware/zephyr
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_silabs
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
+  self:
+    path: config

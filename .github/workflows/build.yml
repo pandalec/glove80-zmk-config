@@ -1,0 +1,24 @@
+name: Build
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: moergo-sc/zmk/.github/workflows/build-user-config.yml@main
+
+  combine:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: fw
+      - name: Combine halves into one flashable file
+        run: |
+          cat "fw/raw_hid_adapter-glove80_lh-zmk.uf2" "fw/glove80_rh-zmk.uf2" > "fw/glove80-combined.uf2"
+          ls -la fw/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glove80-combined.uf2
+          path: fw/glove80-combined.uf2
