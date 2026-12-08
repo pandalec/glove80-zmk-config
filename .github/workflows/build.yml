@@ -14,14 +14,11 @@ jobs:
         with:
           name: firmware
           path: fw
-      - name: Combine halves into flashable files
+      - name: Combine halves into one flashable file
         run: |
-          cat "fw/glove80_lh-plain.uf2" "fw/glove80_rh-zmk.uf2" > "fw/glove80-combined.uf2"
-          cat "fw/glove80_lh-studio.uf2" "fw/glove80_rh-zmk.uf2" > "fw/glove80-studio-combined.uf2"
+          cat "fw/raw_hid_adapter-glove80_lh-zmk.uf2" "fw/glove80_rh-zmk.uf2" > "fw/glove80-combined.uf2"
           ls -la fw/
       - uses: actions/upload-artifact@v4
         with:
-          name: glove80-combined
-          path: |
-            fw/glove80-combined.uf2
-            fw/glove80-studio-combined.uf2
+          name: glove80-combined.uf2
+          path: fw/glove80-combined.uf2
